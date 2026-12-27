@@ -361,30 +361,8 @@ body.touch-mode .hint-touch { display: inline; }
 .hud-btn .ic { width: 16px; height: 16px; }
 .hud-btn em { font-style: normal; }
 
-/* hero hud bottom-left */
-.hero-hud { position: absolute; left: 16px; bottom: 16px; z-index: 11; width: 348px; display: flex; align-items: center; gap: 11px; padding: 9px 13px 9px 9px; border-radius: 18px; border: 1px solid var(--line); }
-.hud-portrait { width: 64px; height: 64px; flex: none; position: relative; }
-.hud-portrait .avatar { width: 100%; height: 100%; font-size: 26px; }
-.hud-portrait::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(242, 196, 91, 0.55); border-style: dashed; animation: spinSlow 18s linear infinite; pointer-events: none; }
-@keyframes spinSlow { to { transform: rotate(360deg); } }
-.hud-hero-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.hud-name-row { display: flex; align-items: center; gap: 6px; line-height: 1; }
-.hud-level { display: inline-flex; align-items: center; justify-content: center; min-width: 23px; height: 23px; padding: 0 4px; border-radius: 7px; background: linear-gradient(180deg, #ffe9b0, #d9a441); color: #241704; font-family: var(--font-cond); font-weight: 700; font-size: 15px; box-shadow: 0 2px 8px rgba(242, 196, 91, 0.35); }
-.hud-hero-name { font-family: var(--font-cond); font-weight: 700; font-size: 19px; letter-spacing: 0.06em; color: #fff; text-transform: uppercase; }
-.hud-role { margin-left: auto; font-family: var(--font-cond); font-size: 11px; letter-spacing: 0.16em; color: var(--accent, #79e8ff); }
-.hud-bar { position: relative; height: 14px; border-radius: 5px; background: rgba(2, 8, 16, 0.82); border: 1px solid rgba(0, 0, 0, 0.6); overflow: hidden; box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5); }
-.hud-bar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 3px; transition: width 0.14s linear; }
-.hud-bar > b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-cond); font-size: 12px; font-weight: 700; letter-spacing: 0.05em; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95); z-index: 2; }
-.hud-bar.hp { height: 16px; }
-.hud-bar.hp > i { background: linear-gradient(180deg, #7bf2a8 0%, #2eb86c 55%, #1d8c50 100%); }
-.hud-bar.hp.low > i { background: linear-gradient(180deg, #ff9d84 0%, #e0483c 60%, #a82a25 100%); }
-.hud-bar.mp { height: 11px; }
-.hud-bar.mp > i { background: linear-gradient(180deg, #8fd2ff 0%, #3f7ff0 60%, #2a58c4 100%); }
-.hud-bar.mp > b { font-size: 10px; }
-.hud-bar.xp { height: 5px; border-radius: 3px; }
-.hud-bar.xp > i { background: linear-gradient(90deg, #f2c45b, #fff1c2); }
-.hud-bar.xp > b { display: none; }
-.buff-bar { position: absolute; left: 6px; bottom: calc(100% + 7px); display: flex; gap: 5px; flex-wrap: wrap; pointer-events: none; }
+/* buff chips bottom-left (health, mana and level live above the hero in-world) */
+.buff-bar { position: absolute; left: 16px; bottom: 16px; z-index: 11; display: flex; gap: 5px; flex-wrap: wrap; pointer-events: none; max-width: min(46vw, 420px); }
 .buff { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 7px; font-family: var(--font-cond); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(5, 15, 28, 0.85); border: 1px solid rgba(255, 255, 255, 0.16); color: #fff; white-space: nowrap; }
 .buff.red { color: #ffc08a; border-color: rgba(255, 130, 60, 0.6); box-shadow: 0 0 12px rgba(255, 110, 50, 0.25); }
 .buff.blue { color: #a6ecff; border-color: rgba(80, 200, 255, 0.6); box-shadow: 0 0 12px rgba(60, 180, 255, 0.25); }
@@ -399,7 +377,7 @@ body.touch-mode .hint-touch { display: inline; }
 .channel-track i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #7fdcff, #ffe6a3); border-radius: 3px; box-shadow: 0 0 10px rgba(140, 220, 255, 0.6); }
 
 /* joystick */
-.joystick { position: absolute; left: 386px; bottom: 34px; width: 128px; height: 128px; z-index: 13; display: none; touch-action: none; border-radius: 50%; }
+.joystick { position: absolute; left: 16px; bottom: 16px; width: 128px; height: 128px; z-index: 13; display: none; touch-action: none; border-radius: 50%; }
 body.touch-mode .joystick { display: block; }
 @media (pointer: coarse) { .joystick { display: block; } }
 .joy-ring { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(120, 190, 255, 0.14), rgba(6, 18, 34, 0.62) 70%); border: 2px solid rgba(160, 210, 255, 0.38); box-shadow: inset 0 0 24px rgba(70, 150, 255, 0.22), 0 8px 22px rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); }
@@ -572,7 +550,6 @@ body.touch-mode .joystick { display: block; }
   .lobby-nav .nav-item { padding: 8px 10px; font-size: 13.5px; }
   .lobby-hints { display: none; }
   .cur-ticket { display: none; }
-  .joystick { left: 370px; }
   .kill-feed { left: 200px; }
 }
 @media (max-width: 980px) {
@@ -609,25 +586,12 @@ body.touch-mode .joystick { display: block; }
   .feed-item { font-size: 11.5px; padding: 2px 7px; }
   .game-hint { top: 50px; font-size: 11.5px; padding: 3px 10px; max-width: 88vw; }
   .announce { top: 15%; }
-  .hero-hud { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; padding: 6px 10px 6px 6px; border-radius: 15px; gap: 8px; }
-  .hud-portrait { width: 46px; height: 46px; }
-  .hud-portrait .avatar { font-size: 18px; }
-  .hud-portrait::after { inset: -3px; }
-  .hud-hero-name { font-size: 15.5px; }
-  .hud-role { font-size: 9.5px; }
-  .hud-level { min-width: 19px; height: 19px; font-size: 13px; }
-  .hud-hero-main { gap: 2px; }
-  .hud-bar { height: 11px; }
-  .hud-bar.hp { height: 13px; }
-  .hud-bar.mp { height: 8px; }
-  .hud-bar > b { font-size: 10px; }
-  .hud-bar.mp > b { font-size: 8.5px; }
-  .buff-bar { bottom: calc(100% + 5px); left: 2px; }
+  .buff-bar { left: 12px; bottom: calc(140px + env(safe-area-inset-bottom, 0px)); max-width: 46vw; }
   .buff { font-size: 10px; padding: 1px 6px; }
 
-  .joystick { left: 16px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; }
+  .joystick { left: 16px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); width: 112px; height: 112px; }
   .joy-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
-  .action-bar { left: auto; right: 8px; bottom: calc(78px + env(safe-area-inset-bottom, 0px)); transform: none; gap: 7px; align-items: flex-end; }
+  .action-bar { left: auto; right: 8px; bottom: max(12px, env(safe-area-inset-bottom, 0px)); transform: none; gap: 7px; align-items: flex-end; }
   .spell-col { gap: 5px; }
   .round-btn { width: 40px; height: 40px; border-width: 1.5px; }
   .round-btn .rb-ic .ic { width: 16px; height: 16px; }
@@ -713,7 +677,6 @@ body.touch-mode .joystick { display: block; }
   .attack-btn { width: 60px; height: 60px; }
   .joystick { width: 100px; height: 100px; }
   .joy-knob { width: 42px; height: 42px; margin: -21px 0 0 -21px; }
-  .hud-role { display: none; }
 }
 
 /* compact portrait phones: keep top row and touch controls collision-free */
@@ -733,11 +696,12 @@ body.touch-mode .joystick { display: block; }
   .hud-stats .stat:nth-child(3) { display: none; }
   .hud-stats .stat:nth-child(2) { border-right: 0; }
   .hud-buttons { gap: 4px; }
-  .hud-btn { padding: 5px 7px; border-radius: 9px; }
+  .hud-btn { min-width: 30px; min-height: 30px; padding: 5px 7px; border-radius: 9px; justify-content: center; }
   .hud-btn .ic { width: 15px; height: 15px; }
   .game-hint { top: 86px; left: 104px; right: 8px; transform: none; max-width: none; white-space: normal; text-align: center; font-size: 10.5px; line-height: 1.3; padding: 3px 8px; }
   .kill-feed { left: 104px; top: 132px; max-width: calc(100vw - 112px); }
   .announce { top: 24%; }
+  .buff-bar { left: 10px; bottom: calc(122px + env(safe-area-inset-bottom, 0px)); }
   #joystick { left: 10px; width: 96px; height: 96px; }
   .joy-knob { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
   .action-bar { right: 8px; gap: 6px; }
@@ -782,8 +746,14 @@ body.touch-mode .joystick { display: block; }
   .hud-stats .stat:nth-child(2) { border-right: 0; }
 }
 
-/* landscape phones: HUD left, stick in the gap, abilities on the right thumb */
+/* ==========================================================================
+   LANDSCAPE PHONES
+   Minimap top-left · score + timer top-center · stats/menu top-right
+   Kill feed under minimap · announcements below top row
+   Joystick bottom-left corner · abilities bottom-right corner
+   ========================================================================== */
 @media (max-height: 520px) and (orientation: landscape) {
+  /* lobby */
   #lobby-screen { padding: 6px 14px; }
   .lobby-top { height: 40px; }
   .brand-text span { display: none; }
@@ -797,40 +767,49 @@ body.touch-mode .joystick { display: block; }
   .hero-card { min-height: 78px; }
   .hc-avatar { width: 40px; height: 40px; }
 
-  .minimap-frame { width: 88px; top: 6px; left: 6px; padding: 4px; }
+  /* top-left: minimap */
+  .minimap-frame { left: calc(8px + env(safe-area-inset-left, 0px)); top: calc(8px + env(safe-area-inset-top, 0px)); width: 84px; padding: 4px; border-radius: 12px; }
   .minimap-label { display: none; }
-  .kill-feed { left: 102px; top: 54px; max-width: 190px; }
-  .game-hint { display: none; }
-  .score-bar { top: 8px; }
-  .score-side { min-width: 70px; padding: 3px 8px; gap: 6px; }
-  .score-side b { font-size: 19px; }
-  .score-team { font-size: 9px; letter-spacing: 0.08em; }
-  .score-mid { padding: 0 7px; }
-  #game-timer { font-size: 15px; min-width: 40px; }
-  .hud-topright { right: 8px; top: 6px; gap: 5px; }
-  .hud-stats { padding: 2px 4px; }
-  .hud-stats .stat { padding: 1px 6px; min-width: 44px; }
-  .hud-stats .stat span { font-size: 8.5px; }
-  .hud-stats .stat b { font-size: 15px; }
-  .hud-buttons { gap: 4px; }
-  .hud-btn { padding: 5px 7px; }
-  .hud-btn em { display: none; }
-  .announce { top: 16%; width: min(84vw, 520px); }
 
-  .hero-hud { left: 8px; right: auto; width: clamp(190px, 30vw, 250px); bottom: max(8px, env(safe-area-inset-bottom, 0px)); padding: 5px 9px 5px 5px; gap: 7px; }
-  .hud-portrait { width: 40px; height: 40px; }
-  .hud-portrait .avatar { font-size: 16px; }
-  .hud-hero-name { font-size: 13.5px; }
-  .hud-role { display: none; }
-  .hud-level { min-width: 17px; height: 17px; font-size: 12px; }
-  .hud-bar { height: 9px; }
-  .hud-bar.hp { height: 11px; }
-  .hud-bar.mp { height: 7px; }
-  .hud-bar > b { font-size: 9px; }
-  .hud-bar.mp > b { font-size: 7.5px; }
-  #joystick { left: calc(18px + clamp(190px, 30vw, 250px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); width: 86px; height: 86px; }
-  .joy-knob { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
-  .action-bar { left: auto; right: 8px; transform: none; bottom: max(8px, env(safe-area-inset-bottom, 0px)); gap: 6px; align-items: flex-end; }
+  /* top-center: score + timer */
+  .score-bar { top: calc(8px + env(safe-area-inset-top, 0px)); border-radius: 13px; }
+  .score-side { min-width: 64px; padding: 3px 8px; gap: 5px; }
+  .score-side b { font-size: 19px; }
+  .score-team { font-size: 8.5px; letter-spacing: 0.08em; }
+  .score-mid { padding: 0 7px; gap: 4px; }
+  .score-mid .score-emblem { display: none; }
+  #game-timer { font-size: 15px; min-width: 38px; }
+
+  /* top-right: stats + menu buttons */
+  .hud-topright { right: calc(8px + env(safe-area-inset-right, 0px)); top: calc(6px + env(safe-area-inset-top, 0px)); gap: 4px; }
+  .hud-stats { padding: 2px 4px; gap: 2px; border-radius: 11px; }
+  .hud-stats .stat { padding: 1px 6px; min-width: 44px; }
+  .hud-stats .stat span { font-size: 8px; letter-spacing: 0.08em; }
+  .hud-stats .stat b { font-size: 14px; }
+  .hud-buttons { gap: 4px; }
+  .hud-btn { padding: 5px 7px; border-radius: 9px; }
+  .hud-btn .ic { width: 15px; height: 15px; }
+  .hud-btn em { display: none; }
+
+  /* kill feed tucked under the minimap */
+  .kill-feed { left: calc(8px + env(safe-area-inset-left, 0px)); top: calc(128px + env(safe-area-inset-top, 0px)); max-width: min(180px, 26vw); max-height: calc(100vh - 256px); overflow: hidden; gap: 3px; }
+  .feed-item { font-size: 10px; padding: 2px 6px; gap: 4px; border-radius: 7px; }
+  .feed-item .f-ic .ic { width: 11px; height: 11px; }
+
+  /* announcements sit below the top HUD row */
+  .game-hint { display: none; }
+  .announce { top: 80px; width: min(60vw, 440px); padding: 0 8px; }
+  .announce-main { font-size: clamp(22px, 4vw, 34px); }
+  .announce-sub { font-size: 10.5px; margin-top: 2px; letter-spacing: 0.14em; }
+
+  /* movement stick pinned to bottom-left corner */
+  #joystick { left: calc(12px + env(safe-area-inset-left, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); width: 88px; height: 88px; }
+  .joy-knob { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+  .buff-bar { left: calc(12px + env(safe-area-inset-left, 0px)); bottom: calc(106px + env(safe-area-inset-bottom, 0px)); max-width: 34vw; }
+  .buff { font-size: 10px; padding: 1px 6px; }
+
+  /* ability cluster pinned to bottom-right corner */
+  .action-bar { left: auto; right: calc(8px + env(safe-area-inset-right, 0px)); bottom: max(8px, env(safe-area-inset-bottom, 0px)); transform: none; gap: 6px; align-items: flex-end; }
   .spell-col { gap: 4px; }
   .round-btn { width: 36px; height: 36px; border-width: 1.5px; }
   .round-btn .rb-ic .ic { width: 14px; height: 14px; }
@@ -847,30 +826,100 @@ body.touch-mode .joystick { display: block; }
   .attack-btn { width: 60px; height: 60px; }
   .atk-ic .ic { width: 24px; height: 24px; }
   .atk-label { font-size: 8.5px; letter-spacing: 0.08em; }
-  .channel-bar { bottom: 88px; width: min(250px, 44vw); }
-  .respawn-overlay { top: 44%; }
-  .modal-card { padding: 14px 14px; }
-  .shop-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+
+  .channel-bar { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); width: min(240px, 38vw); padding: 6px 10px 8px; }
+  #channel-text { font-size: 11.5px; margin-bottom: 4px; }
+
+  .respawn-overlay { top: 44%; padding: 8px 14px 8px 8px; gap: 8px; }
+  .respawn-icon { width: 42px; height: 42px; }
+  #respawn-time { font-size: 30px; }
+  .respawn-tip { font-size: 10.5px; }
+
+  /* modals sized for short landscape viewports */
+  .modal { padding: 8px; }
+  .modal-card { max-height: 94vh; padding: 12px 14px; border-radius: 16px; }
+  .modal-card h2 { font-size: clamp(20px, 3.4vw, 28px); margin: 2px 0; }
+  .modal-kicker { font-size: 10px; letter-spacing: 0.18em; }
+  .modal-head { margin-bottom: 8px; gap: 8px; }
+  .modal-close { width: 32px; height: 32px; border-radius: 9px; }
+  .modal-close .ic { width: 16px; height: 16px; }
+  .pause-card { width: min(560px, 92vw); }
+  .pause-score-line { margin: 4px auto 10px; padding: 3px 12px; font-size: 14px; }
+  .pause-actions { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .pause-actions .btn { width: auto; flex: 1 1 140px; padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+  .modal-note { margin-top: 8px; font-size: 11px; }
+  .shop-card { width: min(860px, 96vw); }
+  .shop-gold { padding: 4px 9px; border-radius: 9px; }
+  .shop-gold b { font-size: 16px; }
+  .shop-gold span { font-size: 10px; }
+  .shop-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+  .shop-item { padding: 6px 8px; gap: 7px; border-radius: 11px; }
+  .si-icon { width: 34px; height: 34px; border-radius: 9px; }
+  .si-icon .ic { width: 18px; height: 18px; }
+  .si-name { font-size: 13.5px; }
+  .si-desc { font-size: 10.5px; }
+  .si-cost { font-size: 13px; }
+  .shop-hint { margin-top: 6px; font-size: 11px; }
+  .score-card { width: min(920px, 96vw); padding: 6px 12px; }
+  .score-card .modal-head { margin-bottom: 4px; }
+  .score-card .modal-kicker { font-size: 9px; }
+  .score-card h2 { font-size: clamp(18px, 3vw, 24px); line-height: 1.1; margin: 1px 0; }
+  .score-sub { font-size: 10px; }
+  .score-body { gap: 4px; }
+  .score-table-head { padding: 2px 8px; font-size: 9.5px; line-height: 1.3; }
+  .score-table-head b { font-size: 11.5px; }
+  .score-row { grid-template-columns: minmax(108px, 1.4fr) 32px 60px 32px 50px minmax(106px, 1.4fr) 46px; gap: 5px; padding: 1px 8px; font-size: 10.5px; line-height: 1.1; min-width: 480px; }
+  .sr-hero { gap: 4px; }
+  .sr-hero .avatar { width: 16px; height: 16px; font-size: 7px; }
+  .sr-hero b { font-size: 11px; }
+  .sr-hero em { display: none; }
+  .sr-items { flex-wrap: nowrap; gap: 2px; }
+  .sr-item { width: 16px; height: 16px; border-radius: 4px; }
+  .sr-item .ic { width: 9px; height: 9px; }
+  .sr-resp { font-size: 7.5px; }
+  .end-card { width: min(680px, 95vw); padding: 12px 16px; }
+  .end-title { font-size: clamp(28px, 6vw, 44px); }
+  .end-sub { font-size: 12px; margin-top: 2px; }
+  .end-hero { margin: 8px auto; padding: 4px 12px 4px 6px; gap: 8px; }
+  .end-hero .avatar { width: 32px; height: 32px; font-size: 13px; }
+  .end-hero b { font-size: 14px; }
+  .end-hero span { font-size: 10px; }
+  .end-stats { grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+  .end-stats > div { padding: 5px 3px; border-radius: 9px; }
+  .end-stats span { font-size: 8px; letter-spacing: 0.08em; }
+  .end-stats b { font-size: 15px; }
+  .end-actions { gap: 6px; }
+  .end-actions .btn { flex: 1 1 150px; padding: 8px 12px; font-size: 13px; border-radius: 10px; }
 }
+
 @media (max-width: 620px) and (max-height: 520px) and (orientation: landscape) {
-  .hero-hud { width: 172px; }
-  #joystick { left: 186px; width: 76px; height: 76px; }
+  .minimap-frame { width: 76px; }
+  #joystick { width: 76px; height: 76px; }
   .joy-knob { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
+  .buff-bar { bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+  .kill-feed { top: calc(118px + env(safe-area-inset-top, 0px)); max-width: min(160px, 27vw); max-height: calc(100vh - 232px); }
+  .announce { top: 76px; width: min(58vw, 330px); }
+  .announce-main { font-size: clamp(20px, 4.4vw, 26px); }
   .round-btn { width: 32px; height: 32px; }
   .action-bar { gap: 5px; }
   .skill-row { gap: 4px; }
   .skill-btn { width: 46px; height: 46px; }
   .skill-name { display: none; }
+  .skill-ic { margin-top: 0; }
   .attack-btn { width: 54px; height: 54px; }
   .hud-stats .stat { min-width: 40px; padding: 1px 4px; }
   .hud-stats .stat span { font-size: 8px; }
-  .score-side { min-width: 56px; }
-  .score-team { font-size: 8.5px; }
+  .score-side { min-width: 56px; padding: 3px 7px; }
+  .score-team { font-size: 8px; }
+  .score-mid { padding: 0 6px; }
+  #game-timer { font-size: 14px; min-width: 34px; }
 }
 @media (max-width: 520px) and (max-height: 520px) and (orientation: landscape) {
-  .hero-hud { width: 150px; }
-  #joystick { left: 162px; width: 70px; height: 70px; }
+  .minimap-frame { width: 68px; }
+  #joystick { width: 70px; height: 70px; }
   .joy-knob { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .buff-bar { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  .kill-feed { top: calc(116px + env(safe-area-inset-top, 0px)); max-width: 130px; max-height: calc(100vh - 228px); }
   .round-btn { width: 30px; height: 30px; }
   .action-bar { gap: 4px; }
   .skill-row { gap: 3px; }
@@ -878,7 +927,10 @@ body.touch-mode .joystick { display: block; }
   .attack-btn { width: 50px; height: 50px; }
   .hud-stats .stat:nth-child(3) { display: none; }
   .hud-stats .stat:nth-child(2) { border-right: 0; }
-  .kill-feed { max-width: 130px; }
+  .score-side { min-width: 44px; padding: 3px 5px; }
+  .score-team { display: none; }
+  .score-mid { padding: 0 5px; }
+  #game-timer { font-size: 13px; min-width: 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

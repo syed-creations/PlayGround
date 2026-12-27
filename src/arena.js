@@ -89,9 +89,8 @@ export class Arena {
     this.dom = {};
     for (const id of [
       'world-bars', 'float-layer', 'minimap', 'score-blue', 'score-red', 'game-timer', 'hud-kda', 'hud-gold', 'hud-cs',
-      'kill-feed', 'announce', 'announce-main', 'announce-sub', 'game-hint', 'joystick', 'joy-knob', 'hero-hud',
-      'hud-portrait', 'hud-level', 'hud-hero-name', 'hud-role', 'hud-hp-fill', 'hud-hp-text', 'hud-mp-fill', 'hud-mp-text',
-      'hud-xp-fill', 'hud-xp-text', 'buff-bar', 'btn-recall', 'btn-heal', 'btn-attack', 'recall-cd', 'heal-cd',
+      'kill-feed', 'announce', 'announce-main', 'announce-sub', 'game-hint', 'joystick', 'joy-knob',
+      'buff-bar', 'btn-recall', 'btn-heal', 'btn-attack', 'recall-cd', 'heal-cd',
       'channel-bar', 'channel-text', 'channel-fill', 'respawn-overlay', 'respawn-count', 'respawn-time', 'respawn-tip',
       'btn-pause', 'btn-shop', 'btn-score-toggle', 'btn-pause-resume', 'btn-pause-surrender', 'btn-pause-quit',
       'modal-pause', 'modal-shop', 'modal-score', 'modal-end', 'shop-close', 'shop-gold', 'shop-grid', 'score-close',
@@ -370,10 +369,6 @@ export class Arena {
   // ------------------------------------------------------------------ UI setup
   _initUI() {
     const p = this.player, h = p.hero;
-    this.dom.hudPortrait.innerHTML = heroAvatar(h, this.portraits, 'hud-avatar');
-    this.dom.hudHeroName.textContent = h.name;
-    this.dom.hudRole.textContent = h.role.toUpperCase();
-    this.dom.heroHud.style.setProperty('--accent', h.look.accent);
     this.dom.respawnIcon.innerHTML = heroAvatar(h, this.portraits, 'respawn-avatar');
     document.querySelectorAll('[data-ic]').forEach((el) => { el.innerHTML = icon(el.dataset.ic); });
     this.skillBtns = [...document.querySelectorAll('.skill-btn')];
@@ -2645,7 +2640,7 @@ export class Arena {
 
   _updateUI(dt) {
     const p = this.player, d = this.dom;
-    if (!p || !d.hudHpFill) return;
+    if (!p) return;
 
     d.scoreBlue.textContent = String(this.teamKills[0]);
     d.scoreRed.textContent = String(this.teamKills[1]);
@@ -2653,19 +2648,6 @@ export class Arena {
     d.hudKda.textContent = `${p.kills} / ${p.deaths} / ${p.assists}`;
     d.hudGold.textContent = String(Math.floor(p.gold));
     d.hudCs.textContent = String(p.cs);
-    d.hudLevel.textContent = String(p.level);
-    d.hudHeroName.textContent = p.hero.name;
-
-    const hpPct = clamp(p.hp / p.maxHp, 0, 1);
-    d.hudHpFill.style.width = `${hpPct * 100}%`;
-    d.hudHpText.textContent = `${Math.ceil(p.hp)} / ${Math.round(p.maxHp)}`;
-    d.hudHpFill.parentElement.classList.toggle('low', hpPct < 0.3);
-    d.hudMpFill.style.width = `${clamp(p.mp / p.maxMp, 0, 1) * 100}%`;
-    d.hudMpText.textContent = `${Math.floor(p.mp)} / ${Math.round(p.maxMp)}`;
-    const need = heroNeedXp(p.level);
-    const xpPct = p.level >= 15 ? 0 : clamp(p.xp / need, 0, 1);
-    d.hudXpFill.style.width = `${xpPct * 100}%`;
-    d.hudXpText.textContent = p.level >= 15 ? 'MAX LEVEL' : `${Math.floor(p.xp)} / ${need}`;
 
     // skill buttons
     if (this.skillBtns) {
