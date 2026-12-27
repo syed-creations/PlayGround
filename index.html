@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071522" />
+    <meta
+      name="description"
+      content="Golazo Park — a full-pitch 3D arcade football match. Dribble, pass, press and shoot for Azure FC."
+    />
+    <title>Golazo Park — Full-Pitch Football</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071522'/%3E%3Ccircle cx='32' cy='32' r='21' fill='%23d8ff3e'/%3E%3Cpath d='M32 19l9 6.5-3.4 10.5H26.4L23 25.5z' fill='%23071522'/%3E%3Cpath d='M32 11v8M12 25l11 0M52 25H41M19 51l7-15M45 51l-7-15' stroke='%23071522' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage" aria-label="Golazo Park 3D football pitch"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <!-- ======================= IN-GAME HUD ======================= -->
+      <div id="hud" class="hud is-hidden" aria-hidden="true">
+        <div class="hud-top">
+          <div class="score-wrap">
+            <div class="scoreboard">
+              <div class="sb-team home">
+                <span class="sb-badge">AZR</span>
+                <span class="sb-name">AZURE</span>
+              </div>
+              <div class="sb-score">
+                <span id="hud-home">0</span><i>:</i><span id="hud-away">0</span>
+              </div>
+              <div class="sb-team away">
+                <span class="sb-name">CORAL</span>
+                <span class="sb-badge">CRL</span>
+              </div>
+            </div>
+            <div class="sb-clock">
+              <span class="live-dot"></span>
+              <b id="hud-clock">00:00</b>
+              <span class="sep"></span>
+              <span id="hud-half">1ST HALF</span>
+            </div>
+          </div>
+          <div class="stats-strip">
+            <span class="ss-label">POSSESSION</span>
+            <b id="poss-home">50%</b>
+            <div class="poss-bar" aria-hidden="true">
+              <i id="poss-fill-home"></i>
+              <i id="poss-fill-away"></i>
+            </div>
+            <b id="poss-away">50%</b>
+          </div>
+        </div>
+
+        <div class="hud-tools">
+          <button id="btn-camera" class="icon-btn" type="button" aria-label="Switch camera (V)" title="Camera (V)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 7.5h11a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 14 16.5H3A1.5 1.5 0 0 1 1.5 15V9A1.5 1.5 0 0 1 3 7.5Z" />
+              <path d="m15.5 10.5 4.6-2.7a.8.8 0 0 1 1.2.7v7a.8.8 0 0 1-1.2.7l-4.6-2.7" />
+            </svg>
+          </button>
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle sound (M)" title="Sound (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+              <path class="wave" d="M15.6 8.6a5 5 0 0 1 0 6.8M18.2 6.2a8.4 8.4 0 0 1 0 11.6" />
+            </svg>
+          </button>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause match (P)" title="Pause (P)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5.5v13M16 5.5v13" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="player-card">
+          <div class="pc-num" id="pc-number">10</div>
+          <div class="pc-info">
+            <div class="pc-top">
+              <span class="pc-tag">YOU</span>
+              <span class="pc-role" id="pc-role">CM</span>
+            </div>
+            <div class="pc-name" id="pc-name">ALEX</div>
+            <div class="pc-stamina">
+              <span>ENERGY</span>
+              <div class="pc-bar"><i id="pc-stamina-fill"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="charge-meter" class="charge-meter" aria-hidden="true">
+          <div class="cm-head">
+            <span>SHOT POWER</span>
+            <b id="charge-pct">0%</b>
+          </div>
+          <div class="cm-bar"><i id="charge-fill"></i></div>
+          <div class="cm-tip">Release to shoot</div>
+        </div>
+
+        <div id="controls-hint" class="controls-hint">
+          <div class="ch-row">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+            <span><kbd>Shift</kbd> Sprint</span>
+            <span><kbd>Space</kbd> Hold to shoot</span>
+          </div>
+          <div class="ch-row">
+            <span><kbd>F</kbd> Pass / Tackle</span>
+            <span><kbd>Q</kbd> Switch player</span>
+            <span><kbd>V</kbd> Camera</span>
+            <span><kbd>P</kbd> Pause</span>
+          </div>
+        </div>
+
+        <!-- Touch controls (shown on small screens / touch devices) -->
+        <div id="touch-ui" class="touch-ui" aria-hidden="true">
+          <div id="joystick" class="joystick" aria-label="Movement joystick">
+            <div class="joy-ring"></div>
+            <div id="joy-knob" class="joy-knob"></div>
+          </div>
+          <div class="touch-actions">
+            <button id="tbtn-sprint" class="tbtn small" type="button">SPRINT</button>
+            <button id="tbtn-switch" class="tbtn small" type="button">SWITCH</button>
+            <button id="tbtn-pass" class="tbtn medium" type="button">PASS<small>tackle</small></button>
+            <button id="tbtn-shoot" class="tbtn big" type="button">SHOOT<small>hold</small></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= OVERLAYS ======================= -->
+      <div id="announce" class="announce" aria-live="polite"></div>
+
+      <div id="goal-banner" class="goal-banner" aria-live="assertive">
+        <div class="gb-rays" aria-hidden="true"></div>
+        <div class="gb-inner">
+          <div class="gb-kicker" id="gb-kicker">AZURE FC · GOAL</div>
+          <div class="gb-title" id="gb-title">GOAL!</div>
+          <div class="gb-scorer">
+            <span id="gb-name">ALEX</span>
+            <i>#</i>
+            <span id="gb-num">10</span>
+            <em id="gb-minute">12:30</em>
+          </div>
+          <div class="gb-score" id="gb-score">AZURE 1 – 0 CORAL</div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <section id="overlay" class="overlay is-hidden" aria-live="polite"></section>
+
+      <div id="boot" class="boot">
+        <div class="boot-mark">GOLAZO<span>PARK</span></div>
+        <div class="boot-line">Preparing the pitch…</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
