@@ -34,7 +34,7 @@ const state = {
 };
 
 try {
-  const saved = localStorage.getItem('ml3d_hero');
+  const saved = localStorage.getItem('dawnverse_hero');
   if (saved && HERO_MAP[saved]) state.selectedHero = saved;
 } catch { /* ignore */ }
 
@@ -120,7 +120,7 @@ function selectHero(id, opts = {}) {
   if (!hero) return;
   const changed = state.selectedHero !== id;
   state.selectedHero = id;
-  try { localStorage.setItem('ml3d_hero', id); } catch { /* ignore */ }
+  try { localStorage.setItem('dawnverse_hero', id); } catch { /* ignore */ }
   renderHeroPanel(hero);
   document.querySelectorAll('#hero-list .hero-card').forEach((el) => {
     const on = el.dataset.hero === id;
@@ -154,7 +154,7 @@ function startArena(heroId = state.selectedHero) {
   state.audio.sfx('click');
   if (state.arena) { state.arena.dispose(); state.arena = null; }
   state.selectedHero = heroId;
-  try { localStorage.setItem('ml3d_hero', heroId); } catch { /* ignore */ }
+  try { localStorage.setItem('dawnverse_hero', heroId); } catch { /* ignore */ }
   showScene('arena');
   document.body.classList.add('in-arena');
   // make sure help tooltips reflect the selected hero's HUD

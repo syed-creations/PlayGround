@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Mobile Legends 3D — game data: heroes, abilities, items, arena constants
+// Dawnverse — game data: heroes, abilities, items, arena constants
 // ---------------------------------------------------------------------------
 
 export const WORLD = {

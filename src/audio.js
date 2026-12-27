@@ -10,7 +10,7 @@ export class AudioEngine {
     this.timer = null;
     this.step = 0;
     this.lastSfx = new Map();
-    try { this.muted = localStorage.getItem('ml3d_muted') === '1'; } catch { /* ignore */ }
+    try { this.muted = localStorage.getItem('dawnverse_muted') === '1'; } catch { /* ignore */ }
   }
 
   unlock() {
@@ -34,7 +34,7 @@ export class AudioEngine {
 
   setMuted(v) {
     this.muted = !!v;
-    try { localStorage.setItem('ml3d_muted', this.muted ? '1' : '0'); } catch { /* ignore */ }
+    try { localStorage.setItem('dawnverse_muted', this.muted ? '1' : '0'); } catch { /* ignore */ }
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : 0.6, this.ctx.currentTime, 0.03);
   }
 

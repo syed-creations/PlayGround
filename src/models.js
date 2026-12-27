@@ -715,7 +715,7 @@ export function buildCoreModel(team) {
     const a = i * 1.8, r = 0.7 + (i % 3) * 0.8;
     add(rubble, dodec(0.55 + (i % 2) * 0.25), i % 3 ? stone : dark, [Math.cos(a) * r, 0.45 + (i % 3) * 0.15, Math.sin(a) * r * 0.8], [i, i * 0.7, i * 0.3]);
   }
-  root.userData = { crystalRoot, crystal, crystalMat, ringA, ringB, ringC, orbiters, shield, light, teamCol, seed: 1.3 };
+  root.userData = { crystalRoot, rubble, crystalMat, ringA, ringB, ringC, orbiters, shield, light, teamCol, seed: 1.3 };
   return root;
 }
 

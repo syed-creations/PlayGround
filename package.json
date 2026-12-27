@@ -1,9 +1,9 @@
 {
-  "name": "mobile-legends-3d",
+  "name": "dawnverse",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Mobile Legends 3D — a browser-based 5v5 Brawl MOBA built with Three.js",
+  "description": "Dawnverse — a browser-based 3D 5v5 brawl MOBA built with Three.js",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build --base ./",
