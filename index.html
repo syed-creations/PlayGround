@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071524" />
+  <meta name="description" content="Dawnverse — a browser-based 3D 5v5 brawl MOBA. Pick a hero, push the lane and shatter the enemy Core." />
+  <title>Dawnverse — 5v5 Brawl Arena</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1d33'/%3E%3Cpath d='M32 8 50 20v16c0 12-8 18-18 22-10-4-18-10-18-22V20L32 8Z' fill='%231e6bff' stroke='%23f2c45b' stroke-width='3'/%3E%3Cpath d='M32 16 38 30h-5v14l-7-16h6l-1-12Z' fill='%23ffe6a3'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="Game viewport"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- ============================================================ LOBBY -->
+    <section id="lobby-screen" class="screen">
+      <header class="lobby-top">
+        <div class="brand">
+          <span id="lobby-crest" class="brand-crest"></span>
+          <div class="brand-text">
+            <b>DAWNVERSE</b>
+            <span>5V5 Brawl Arena</span>
+          </div>
+        </div>
+        <nav class="lobby-nav" aria-label="Primary">
+          <button class="nav-item active" data-lobby-nav="home"><span data-ic="flag"></span>Home</button>
+          <button class="nav-item" data-lobby-nav="heroes"><span data-ic="users"></span>Heroes</button>
+          <button class="nav-item" data-lobby-nav="codex"><span data-ic="book"></span>Codex</button>
+          <button class="nav-item" data-lobby-nav="events"><span data-ic="calendar"></span>Events</button>
+        </nav>
+        <div class="lobby-wallet">
+          <span class="cur"><i data-ic="coin"></i><b>12,480</b></span>
+          <span class="cur"><i data-ic="gem"></i><b>320</b></span>
+          <span class="cur cur-ticket"><i data-ic="ticket"></i><b>6</b></span>
+          <button id="lobby-mute" class="icon-btn" type="button" title="Toggle sound" aria-label="Toggle sound"><span data-ic="sound"></span></button>
+          <button id="lobby-gear" class="icon-btn" type="button" title="Settings" aria-label="Settings"><span data-ic="gear"></span></button>
+        </div>
+      </header>
+
+      <div class="lobby-layout">
+        <aside class="hero-panel glass">
+          <div class="hero-role-row">
+            <span id="hero-role" class="chip chip-role">Marksman</span>
+            <span id="hero-specialty" class="hero-specialty">Long-range burst</span>
+          </div>
+          <h1 id="hero-name" class="hero-name">Liora</h1>
+          <div id="hero-title" class="hero-title">Dawnlight Archer</div>
+          <p id="hero-tagline" class="hero-tagline"></p>
+          <p id="hero-lore" class="hero-lore"></p>
+
+          <div class="panel-divider"><span>Combat Rating</span></div>
+          <div id="hero-ratings" class="ratings"></div>
+          <div class="hero-meta">
+            <div><span>Difficulty</span><b id="hero-difficulty" class="diff-dots"></b></div>
+            <div><span>Role</span><b id="hero-role-meta">Marksman</b></div>
+          </div>
+
+          <div class="panel-divider"><span>Battle Spell</span></div>
+          <div class="spell-card">
+            <div class="spell-icon"><span data-ic="revive"></span></div>
+            <div class="spell-info">
+              <b id="spell-name">Regen</b>
+              <span id="spell-desc">Restores 28% Health over 4s and grants 18% bonus Movement Speed.</span>
+            </div>
+            <span class="spell-cd">45s</span>
+          </div>
+        </aside>
+
+        <aside class="lobby-right">
+          <div class="mode-card glass">
+            <div class="mode-badge">5V5 · BRAWL</div>
+            <h2>Celestial Bridge</h2>
+            <p>One lane. Two Cores. Push with your minions, claim the jungle buffs, and shatter the enemy Core before they shatter yours.</p>
+            <div class="mode-facts">
+              <span><i data-ic="users"></i>5v5 Bots</span>
+              <span><i data-ic="clock"></i>~8 min</span>
+              <span><i data-ic="flag"></i>1 Lane</span>
+            </div>
+          </div>
+
+          <div class="roster-head">
+            <h3>Choose Your Hero</h3>
+            <span id="roster-count">6 / 6 Unlocked</span>
+          </div>
+          <div id="hero-list" class="hero-list" role="listbox" aria-label="Hero roster"></div>
+
+          <button id="enter-arena" class="enter-btn" type="button">
+            <span class="enter-glow" aria-hidden="true"></span>
+            <span class="enter-main"><i data-ic="sword"></i><b>ENTER ARENA</b></span>
+            <span id="enter-sub" class="enter-sub">Play as Liora</span>
+          </button>
+
+          <div class="squad-card glass">
+            <div class="squad-title"><span>Online Squad</span><em>3 / 5</em></div>
+            <div id="squad-list" class="squad-list"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="lobby-foot">
+        <div class="tip-bar glass"><i data-ic="bolt"></i><span id="lobby-tip">—</span></div>
+        <div class="lobby-hints">
+          <span><kbd>WASD</kbd> Move</span>
+          <span><kbd>Mouse</kbd> Aim</span>
+          <span><kbd>Q</kbd><kbd>E</kbd><kbd>R</kbd> Skills</span>
+          <span><kbd>Space</kbd> Attack</span>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============================================================ ARENA -->
+    <section id="arena-screen" class="screen">
+      <div id="world-bars" aria-hidden="true"></div>
+      <div id="float-layer" aria-hidden="true"></div>
+
+      <!-- minimap -->
+      <div class="minimap-frame glass">
+        <canvas id="minimap" width="280" height="360"></canvas>
+        <div class="minimap-label"><span class="dot blue"></span>ALLIES<span class="dot red"></span>ENEMIES</div>
+      </div>
+
+      <!-- top score -->
+      <div class="score-bar">
+        <div class="score-side blue"><span class="score-team">DAWN</span><b id="score-blue">0</b></div>
+        <div class="score-mid">
+          <span class="score-emblem" data-ic="crown"></span>
+          <span id="game-timer">00:00</span>
+        </div>
+        <div class="score-side red"><b id="score-red">0</b><span class="score-team">EMBER</span></div>
+      </div>
+
+      <div id="announce" class="announce">
+        <div id="announce-main" class="announce-main"></div>
+        <div id="announce-sub" class="announce-sub"></div>
+      </div>
+
+      <div id="game-hint" class="game-hint"></div>
+
+      <!-- kill feed -->
+      <div id="kill-feed" class="kill-feed"></div>
+
+      <!-- top right stats & buttons -->
+      <div class="hud-topright">
+        <div class="hud-stats glass">
+          <div class="stat"><span>K / D / A</span><b id="hud-kda">0 / 0 / 0</b></div>
+          <div class="stat stat-gold"><span>Gold</span><b id="hud-gold">500</b></div>
+          <div class="stat"><span>CS</span><b id="hud-cs">0</b></div>
+        </div>
+        <div class="hud-buttons">
+          <button id="btn-shop" class="hud-btn" type="button" title="Shop (P)"><span data-ic="shop"></span><em>Shop</em></button>
+          <button id="btn-score-toggle" class="hud-btn" type="button" title="Scoreboard (Tab)"><span data-ic="users"></span><em>Scores</em></button>
+          <button id="btn-pause" class="hud-btn" type="button" title="Menu (Esc)"><span data-ic="pause"></span><em>Menu</em></button>
+        </div>
+      </div>
+
+      <!-- hero HUD -->
+      <div id="hero-hud" class="hero-hud glass">
+        <div id="buff-bar" class="buff-bar"></div>
+        <div id="hud-portrait" class="hud-portrait"></div>
+        <div class="hud-hero-main">
+          <div class="hud-name-row">
+            <span id="hud-level" class="hud-level">1</span>
+            <b id="hud-hero-name" class="hud-hero-name">Liora</b>
+            <span id="hud-role" class="hud-role">MARKSMAN</span>
+          </div>
+          <div class="hud-bar hp"><i id="hud-hp-fill"></i><b id="hud-hp-text">0 / 0</b></div>
+          <div class="hud-bar mp"><i id="hud-mp-fill"></i><b id="hud-mp-text">0 / 0</b></div>
+          <div class="hud-bar xp"><i id="hud-xp-fill"></i><b id="hud-xp-text">0 / 100</b></div>
+        </div>
+      </div>
+
+      <!-- channel / recall bar -->
+      <div id="channel-bar" class="channel-bar">
+        <span id="channel-text">Recalling...</span>
+        <div class="channel-track"><i id="channel-fill"></i></div>
+      </div>
+
+      <!-- joystick -->
+      <div id="joystick" class="joystick" aria-label="Movement joystick">
+        <div class="joy-ring"></div>
+        <div class="joy-arrows"><i></i><i></i><i></i><i></i></div>
+        <div id="joy-knob" class="joy-knob"></div>
+      </div>
+
+      <!-- action bar -->
+      <div class="action-bar">
+        <div class="spell-col">
+          <button id="btn-heal" class="round-btn" type="button" title="Regen (F)">
+            <span class="rb-ic" data-ic="heal"></span><span class="rb-label">Regen</span><span id="heal-cd" class="rb-cd"></span>
+          </button>
+          <button id="btn-recall" class="round-btn" type="button" title="Recall (B)">
+            <span class="rb-ic" data-ic="revive"></span><span class="rb-label">Recall</span><span id="recall-cd" class="rb-cd"></span>
+          </button>
+        </div>
+        <div class="skill-row">
+          <button class="skill-btn" data-skill="0" type="button" title="Skill 1 (Q)">
+            <span class="skill-ic"></span><span class="skill-cd"></span>
+            <span class="skill-cost">0</span><span class="skill-key">Q</span>
+            <span class="skill-meta"><span class="skill-name">—</span><span class="skill-lv">Lv 1</span></span>
+          </button>
+          <button class="skill-btn" data-skill="1" type="button" title="Skill 2 (E)">
+            <span class="skill-ic"></span><span class="skill-cd"></span>
+            <span class="skill-cost">0</span><span class="skill-key">E</span>
+            <span class="skill-meta"><span class="skill-name">—</span><span class="skill-lv">Lv 1</span></span>
+          </button>
+          <button class="skill-btn" data-skill="2" type="button" title="Ultimate (R)">
+            <span class="skill-ic"></span><span class="skill-cd"></span>
+            <span class="skill-cost">0</span><span class="skill-key">R</span>
+            <span class="skill-meta"><span class="skill-name">—</span><span class="skill-lv">Lv 1</span></span>
+          </button>
+        </div>
+        <button id="btn-attack" class="attack-btn" type="button" title="Attack (Space)">
+          <span class="atk-ic" data-ic="sword"></span><span class="atk-label">Attack</span>
+        </button>
+      </div>
+
+      <!-- respawn overlay -->
+      <div id="respawn-overlay" class="respawn-overlay">
+        <div id="respawn-icon" class="respawn-icon"></div>
+        <div class="respawn-info">
+          <b id="respawn-count">RESPAWNING</b>
+          <div class="respawn-time-row"><span id="respawn-time">5</span><em>seconds</em></div>
+          <p id="respawn-tip" class="respawn-tip"></p>
+        </div>
+      </div>
+
+      <!-- ============ MODALS ============ -->
+      <div id="modal-pause" class="modal">
+        <div class="modal-card pause-card glass">
+          <div class="modal-kicker">Match Menu</div>
+          <h2>Battle Paused</h2>
+          <div id="pause-score-line" class="pause-score-line">0 — 0 · 00:00</div>
+          <div class="pause-actions">
+            <button id="btn-pause-resume" class="btn btn-primary" type="button"><span data-ic="play"></span>Resume Battle</button>
+            <button id="btn-pause-surrender" class="btn btn-danger" type="button"><span data-ic="flag"></span>Surrender</button>
+            <button id="btn-pause-quit" class="btn btn-ghost" type="button"><span data-ic="arrowLeft"></span>Leave to Lobby</button>
+          </div>
+          <p class="modal-note">Tip: <span id="pause-tip">—</span></p>
+        </div>
+      </div>
+
+      <div id="modal-shop" class="modal">
+        <div class="modal-card shop-card glass">
+          <div class="modal-head">
+            <div>
+              <div class="modal-kicker">Armory</div>
+              <h2>Battle Shop</h2>
+            </div>
+            <div class="shop-head-right">
+              <div class="shop-gold"><i data-ic="coin"></i><span>Gold</span><b id="shop-gold">500</b></div>
+              <button id="shop-close" class="modal-close" type="button" aria-label="Close shop"><span data-ic="plus"></span></button>
+            </div>
+          </div>
+          <div id="shop-grid" class="shop-grid"></div>
+          <div id="shop-hint" class="shop-hint">Up to 6 items · purchases apply immediately</div>
+        </div>
+      </div>
+
+      <div id="modal-score" class="modal">
+        <div class="modal-card score-card glass">
+          <div class="modal-head">
+            <div>
+              <div class="modal-kicker">Battle Report</div>
+              <h2>Scoreboard</h2>
+            </div>
+            <div class="shop-head-right">
+              <span id="score-sub" class="score-sub"></span>
+              <button id="score-close" class="modal-close" type="button" aria-label="Close scoreboard"><span data-ic="plus"></span></button>
+            </div>
+          </div>
+          <div id="score-body" class="score-body"></div>
+        </div>
+      </div>
+
+      <div id="modal-end" class="modal">
+        <div id="end-card" class="modal-card end-card glass">
+          <div id="end-title" class="end-title">VICTORY</div>
+          <div id="end-sub" class="end-sub"></div>
+          <div id="end-hero" class="end-hero"></div>
+          <div class="end-stats">
+            <div><span>K / D / A</span><b id="end-kda">0 / 0 / 0</b></div>
+            <div><span>Gold Earned</span><b id="end-gold">500</b></div>
+            <div><span>Damage Dealt</span><b id="end-damage">0</b></div>
+            <div><span>Match Time</span><b id="end-time">00:00</b></div>
+            <div><span>Team Score</span><b id="end-score">0 — 0</b></div>
+          </div>
+          <div class="end-actions">
+            <button id="end-again" class="btn btn-primary" type="button"><span data-ic="revive"></span>Play Again</button>
+            <button id="end-lobby" class="btn btn-ghost" type="button"><span data-ic="arrowLeft"></span>Back to Lobby</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ LOADING -->
+    <div id="loading">
+      <div class="loading-inner">
+        <div id="loading-crest" class="loading-crest"></div>
+        <div class="loading-title">DAWNVERSE</div>
+        <div class="loading-sub">Forging heroes &amp; lighting the citadel…</div>
+        <div class="loading-track"><i id="loading-fill"></i></div>
+        <div id="loading-msg" class="loading-msg">Preparing the arena</div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
